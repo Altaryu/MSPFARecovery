@@ -166,7 +166,7 @@ for i in range(21000, 29347):                                                   
     
     if int(timestamp) < 20220811000000 or int(timestamp) > 20230203999999:                       #Skips entries which were captured before August 11th, 2022 or after February 3rd, 
                                                                                                  #2023 (time period safe from data loss); Appends a personalized error message to 
-                                                                                                 #the list, along with the corresponding, url, story id (s) and timestamp and skips 
+                                                                                                 #the list, along with the corresponding url, story id ('s') and timestamp and skips 
                                                                                                  #to the next entry.
         print("Skipping due to irrelevant timestamp...")
         d={"url": url, "error": "Does not fit in relevant time", "s": q['s'], "timestamp": timestamp}
@@ -177,7 +177,7 @@ for i in range(21000, 29347):                                                   
         continue
     elif "/css/" in url or ".css" in url or "/js/" in url or ".js" in url:                       #Skips entries which were .css or .js files (covered by someone else working on the
                                                                                                  #recovery); Appends a personalized error message, along with the corresponding url, 
-                                                                                                 #story id (s), and timestamp to the list and skips to the next entry.
+                                                                                                 #story id ('s'), and timestamp to the list and skips to the next entry.
         print("Skipping...")
         d={"url": url, "error": "Is a .css or .js file", "s": q['s'], "timestamp": timestamp}
         #if i > (length/2):
@@ -187,7 +187,7 @@ for i in range(21000, 29347):                                                   
         continue
 
     try:                                                                                         #Try...except block to catch when an error occurs while opening a url; Appends the 
-                                                                                                 #resulting exception message, along with the corresponding url, story id (s), and 
+                                                                                                 #resulting exception message, along with the corresponding url, story id ('s'), and 
                                                                                                  #timestamp to the list and skips to the next entry.
         w=request.urlopen("http://web.archive.org/web/"+timestamp+"/"+url).read()
     except Exception as e:
@@ -216,7 +216,7 @@ for i in range(21000, 29347):                                                   
 
     if description == "NaN" or description == "N/A" or description == "":                        #If the 'description' variable does not hold relevant data, the "description" 
                                                                                                  #attribute is not added to the given list item; otherwise, appends the corresponding 
-                                                                                                 #url, story id (s), title, author, image data, description and timestamp to the list.
+                                                                                                 #url, story id ('s'), title, author, image data, description and timestamp to the list.
         d={"url": url, "s": q['s'], "title": title, "author": author, "image": image, "timestamp": timestamp}
     else:
         d={"url": url, "s": q['s'], "title": title, "author": author, "image": image, "description": description, "timestamp": timestamp}
